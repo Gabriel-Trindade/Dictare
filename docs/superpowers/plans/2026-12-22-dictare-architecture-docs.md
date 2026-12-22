@@ -197,7 +197,7 @@ depois a lista `- **Status:**`, `- **Data:** 2026-12-22`, `- **Requisitos e deci
 consideradas`, `## Consequências`. Em português. Tamanho típico: 25 a 45 linhas. Nomes de padrão com
 autor e ano na primeira vez que aparecem.
 
-- [ ] **Passo 1:** escrever o 0001. Contexto: app de uma pessoa só, aprendendo Rust, que ganha o
+- [x] **Passo 1:** escrever o 0001. Contexto: app de uma pessoa só, aprendendo Rust, que ganha o
   celular na F3, e código escrito também por IA, então fronteira precisa ser mecânica. Decisão:
   workspace Cargo, um crate por módulo, camadas `domain`, `application` (com `ports`) e `adapters`
   dentro; superfície pública = reexportação no `lib.rs`; módulos e dependências da spec 6.2; regras
@@ -205,19 +205,19 @@ autor e ano na primeira vez que aparecem.
   regra só em teste), C (crate por camada, uns 20 crates), processos separados (custo sem
   necessidade). Consequências: mais `Cargo.toml`; a fiscalização nasce no scaffold; padrões
   Hexagonal (Cockburn, 2005) e Bounded Context (Evans, 2003). Relacionados: RNF-40, RNF-42.
-- [ ] **Passo 2:** escrever o 0002. Decisão: nenhum servidor do autor, nenhuma telemetria com
+- [x] **Passo 2:** escrever o 0002. Decisão: nenhum servidor do autor, nenhuma telemetria com
   conteúdo; dados em arquivos na máquina do aluno; o único tráfego de saída é o que o CLI oficial de
   IA faz por conta própria. Alternativas: sincronização na nuvem (fora até a F4, D-05), telemetria
   opcional (rejeitada). Consequências: sem sincronização entre dispositivos; backup é do aluno; o
   celular passa pelo computador (ADR 0012). Relacionados: RN-01, RNF-10, RNF-61, DEC-03.
-- [ ] **Passo 3:** escrever o 0003. Contexto: a Anthropic proibiu em 2026 o reuso de token de
+- [x] **Passo 3:** escrever o 0003. Contexto: a Anthropic proibiu em 2026 o reuso de token de
   assinatura; controlar o CLI oficial por outro app é zona cinzenta dos termos (design de produto
   seção 4). Decisão: executar `claude` como processo filho sem interação; nunca ler, copiar nem
   guardar credencial; teste de caminho proibido (R6, a fiscalizar no scaffold). Alternativas: chave
   de API do autor (anti-objetivo), reusar o token da assinatura (proibido pelos termos). Consequências:
   depende de o CLI estar instalado e logado; o risco dos termos continua (RNF-01) e é mitigado pelo
   motor trocável (ADR 0004). Relacionados: RN-02, RNF-01, RNF-11, RF-45, DEC-04.
-- [ ] **Passo 4:** verificar. Antes: `ls docs/adr` falha. Depois: `ls docs/adr/000[1-3]*.md` lista 3
+- [x] **Passo 4:** verificar. Antes: `ls docs/adr` falha. Depois: `ls docs/adr/000[1-3]*.md` lista 3
   arquivos; V1 imprime `[]`; V2 sai vazio; `grep -c '^## ' docs/adr/0001-modular-workspace.md`
   imprime 4.
 
@@ -232,27 +232,27 @@ autor e ano na primeira vez que aparecem.
 
 **Interfaces:** mesmo formato da Tarefa 1.
 
-- [ ] **Passo 1:** 0004. Decisão: porta `Engine` no crate `engine` com dois modos (avulso e sessão
+- [x] **Passo 1:** 0004. Decisão: porta `Engine` no crate `engine` com dois modos (avulso e sessão
   longa); adaptadores concretos (Claude Code na F1, Codex na F2) construídos só no `src-tauri`;
   taxonomia de erro: CLI ausente, sem login, cota, demora, saída inválida. Alternativas: amarrar ao
   Claude Code (dependência de um fornecedor), sistema de plugins genérico (sem necessidade).
   Relacionados: RF-45 a RF-49, DEC-04.
-- [ ] **Passo 2:** 0005. Decisão: todo pedido ao motor declara um esquema de saída e toda resposta é
+- [x] **Passo 2:** 0005. Decisão: todo pedido ao motor declara um esquema de saída e toda resposta é
   validada antes do uso; inválida vira `InvalidOutput`, nunca dado gravado. A política de nova
   tentativa fica para a change do motor (registrar como PF-04 nas pendências). Alternativas: confiar
   no JSON, "consertar" saída inválida (corrompe). Consequências: esquema versionado por tipo de
   pedido; custo de tokens do esquema. Relacionados: RF-46, RF-13, RNF-22.
-- [ ] **Passo 3:** 0006. Decisão: a IA devolve sugestões estruturadas (erros observados, palavras
+- [x] **Passo 3:** 0006. Decisão: a IA devolve sugestões estruturadas (erros observados, palavras
   novas); o app valida e mescla; a IA nunca reescreve o arquivo; edição manual permitida e validada ao
   carregar. Alternativas: a IA mantém o texto do caderno (deriva e corrupção), formato opaco
   (contraria "legível"). Consequências: regras de mescla são código do `notebook`; formato no ADR
   0013. Relacionados: RN-03, RN-11, RF-10, RF-11, RF-13, RF-14, RF-17.
-- [ ] **Passo 4:** 0007. Decisão: o agendamento é função pura no crate `srs`; "hoje" é o dia local do
+- [x] **Passo 4:** 0007. Decisão: o agendamento é função pura no crate `srs`; "hoje" é o dia local do
   aluno por relógio injetado, instantes em UTC; o algoritmo (SM-2, FSRS ou outro) é D-02 e não é
   decidido aqui. Alternativas: a IA agenda (lento e gasta cota). Consequências: trocar o algoritmo
   exige migração, então o histórico de revisão guarda o bastante para recalcular. Relacionados: RN-04,
   RF-40, RF-43, D-02.
-- [ ] **Passo 5:** verificar: `ls docs/adr/000[4-7]*.md` lista 4; V1 imprime `[]`; V2 sai vazio.
+- [x] **Passo 5:** verificar: `ls docs/adr/000[4-7]*.md` lista 4; V1 imprime `[]`; V2 sai vazio.
 
 ### Tarefa 3: ADRs 0008 a 0011
 
@@ -265,7 +265,7 @@ autor e ano na primeira vez que aparecem.
 
 **Interfaces:** mesmo formato da Tarefa 1.
 
-- [ ] **Passo 1:** 0008, status **Proposed** (aguarda o dono, chamada C2; escrever essa frase no
+- [x] **Passo 1:** 0008, status **Proposed** (aguarda o dono, chamada C2; escrever essa frase no
   ADR). Contexto e números do estudo de voz: primeira palavra em 0,5 a 1,2 s com processo longo,
   contra 2,1 a 2,6 s por chamada (Haiku, 3 turnos, uma execução, então tratar como indicativo); o
   stdin precisa ser fechado nas chamadas avulsas (pipe aberto fez o CLI esperar uns 3 s); o modelo é
@@ -274,22 +274,22 @@ autor e ano na primeira vez que aparecem.
   do caderno e últimas falas); conversa falada com um processo longo; correção em lote depois.
   Alternativas: sempre sessão (estado no motor, sem paridade com Codex), sempre avulsa na conversa
   (latência). Relacionados: RN-14, RN-15, RF-31, RF-32, RF-45, RF-50, RNF-34.
-- [ ] **Passo 2:** 0009. Decisão: a interface só chega ao núcleo por uma camada adaptadora, com três
+- [x] **Passo 2:** 0009. Decisão: a interface só chega ao núcleo por uma camada adaptadora, com três
   implementações previstas: IPC do Tauri (F1), simulada para `npm run dev` com dados de demonstração,
   HTTP e WebSocket (F3). Adaptadores de entrada não guardam regra de negócio (R7, só por revisão).
   Alternativas: servidor HTTP local desde a F1 (superfície de rede cedo), componentes chamando o
   Tauri direto (bloqueia celular e demonstração). Relacionados: RNF-42, RNF-52, RF-60.
-- [ ] **Passo 3:** 0010. Decisão: o estado da lição é gravado a cada resposta; a lição retoma de onde
+- [x] **Passo 3:** 0010. Decisão: o estado da lição é gravado a cada resposta; a lição retoma de onde
   parou depois de cota estourada ou app fechado. Consequência **proposta** (marcar assim dentro do
   ADR): escrita atômica de arquivo (temporário e renomeação). Alternativas: gravar só no fim (perde
   tudo), log de eventos (sem necessidade). Relacionados: RN-06, RF-25, RNF-20, RNF-21.
-- [ ] **Passo 4:** 0011. Decisão: síntese e reconhecimento de fala locais (proposta de reconhecimento:
+- [x] **Passo 4:** 0011. Decisão: síntese e reconhecimento de fala locais (proposta de reconhecimento:
   Whisper local, decidida no estudo da F1b); sem reconhecimento na nuvem, porque o do navegador pode
   enviar áudio a servidor e quebra a invariante 2; voz sempre pulável; promessa de produto: prática de
   conversa, sem nota de pronúncia, porque o modelo de transcrição normaliza palavra mal pronunciada.
   Consequência: R5 admite processo no `voice` se o reconhecimento rodar fora do processo (chamada C7).
   Relacionados: RN-07, RN-09, RF-55 a RF-58, DEC-05.
-- [ ] **Passo 5:** verificar: `ls docs/adr/000[8-9]*.md docs/adr/001[0-1]*.md` lista 4; V1 `[]`; V2
+- [x] **Passo 5:** verificar: `ls docs/adr/000[8-9]*.md docs/adr/001[0-1]*.md` lista 4; V1 `[]`; V2
   vazio; `grep -l 'Proposed' docs/adr/0008*.md` lista o 0008.
 
 ### Tarefa 4: ADRs 0012 a 0015 (todos Proposed)
@@ -304,21 +304,21 @@ autor e ano na primeira vez que aparecem.
 **Interfaces:** mesmo formato; os quatro com `Status: Proposed` e a frase "Não é decisão aprovada:
 ver D-nn em pending-decisions.md".
 
-- [ ] **Passo 1:** 0012 (F3). Proposta: o núcleo escuta além do localhost só com o remoto ligado;
+- [x] **Passo 1:** 0012 (F3). Proposta: o núcleo escuta além do localhost só com o remoto ligado;
   pareamento do celular e autenticação em toda requisição; rede privada (Tailscale) e nenhum servidor
   intermediário do autor. Alternativas: retransmissão em nuvem (quebra a invariante 2), porta aberta
   sem autenticação (proibida pela invariante 9). Em aberto: protocolo de pareamento e guarda do
   segredo. Relacionados: RF-60 a RF-63, RN-13, RNF-12.
-- [ ] **Passo 2:** 0013. Já decidido: arquivos legíveis e editáveis, validados ao carregar com versão
+- [x] **Passo 2:** 0013. Já decidido: arquivos legíveis e editáveis, validados ao carregar com versão
   de esquema (RF-13, RF-16). Em aberto (D-04): o formato concreto. Tabela de opções: A arquivo do
   professor em Markdown com frontmatter YAML e caderno em JSON versionado; B tudo em YAML; C índice
   em SQLite. Recomendação do autor do ADR: A (legível, bom para diff e para o prompt do professor). Dizer
   que escolher é do dono. Relacionados: D-03, D-04, RF-03, RF-13, RF-16.
-- [ ] **Passo 3:** 0014. Proposta AGPL-3.0: a cláusula de rede cobre o uso do app servido ao celular
+- [x] **Passo 3:** 0014. Proposta AGPL-3.0: a cláusula de rede cobre o uso do app servido ao celular
   (F3) e protege contra cópia comercial fechada. Alternativas: MIT e Apache-2.0 (permitem fork
   fechado), GPL-3.0 (sem cláusula de rede). Conteúdo vendido no futuro fica fora do repositório com
   licença própria (design de produto seção 8). Relacionados: D-01, DEC-02, RNF-02.
-- [ ] **Passo 4:** 0015. Proposta: catálogo `src/locales/<tag>.json` por idioma, chaves estáveis
+- [x] **Passo 4:** 0015. Proposta: catálogo `src/locales/<tag>.json` por idioma, chaves estáveis
   nomeadas pelo significado, formato de mensagem ICU para plural e variação, datas e números por
   `Intl`; idioma inicial do sistema operacional com inglês de reserva; o núcleo devolve código de erro
   e parâmetros, nunca frase; chave faltante cai para o inglês e um teste confere a paridade; tradução
@@ -326,7 +326,7 @@ ver D-nn em pending-decisions.md".
   texto em inglês (frágil), tradução automática em tempo de execução (custo e inconsistência).
   Biblioteca (i18next com react-i18next ou Lingui) fecha no scaffold. Relacionados: RF-65, RF-66,
   RNF-73, RNF-74, DEC-06, D-07.
-- [ ] **Passo 5:** verificar: `ls docs/adr/001[2-5]*.md` lista 4; V1 `[]`; V2 vazio.
+- [x] **Passo 5:** verificar: `ls docs/adr/001[2-5]*.md` lista 4; V1 `[]`; V2 vazio.
 
 ### Tarefa 5: índice e protocolo de decisão dos ADRs
 
@@ -337,7 +337,7 @@ ver D-nn em pending-decisions.md".
 **Interfaces:** consome os 15 arquivos. Produz o índice que V5 confere e o protocolo que o
 `CLAUDE.md` aponta (Tarefa 14).
 
-- [ ] **Passo 1:** escrever o README com: uma frase de propósito; tabela de 15 linhas (`ADR | Decisão |
+- [x] **Passo 1:** escrever o README com: uma frase de propósito; tabela de 15 linhas (`ADR | Decisão |
   Status`, cada ADR como link relativo `[0001](0001-modular-workspace.md)`, status do "Registro de
   ids"); seção "Status" (Proposed, Accepted, Superseded por NNNN; "escolha pendente não vira decisão
   aprovada"); seção "Modelo" com o formato da Tarefa 1 em bloco de código; seção "Protocolo de
@@ -346,12 +346,12 @@ ver D-nn em pending-decisions.md".
   produto vira `DEC-nn` nos requisitos; (3) decisão ainda não tomada vira `D-nn` ou `PF-nn` em
   `docs/architecture/pending-decisions.md`, com impacto e "fica bloqueante em"; (4) ninguém, pessoa
   ou IA, decide pendência no código: pergunta ao dono.
-- [ ] **Passo 2:** verificar: V5 (nenhuma linha "fora do índice", nenhum arquivo listado, `15`); V3
+- [x] **Passo 2:** verificar: V5 (nenhuma linha "fora do índice", nenhum arquivo listado, `15`); V3
   com `docs/adr` sai vazio; V1 `[]`; V2 vazio.
 
 ### Checkpoint do bloco 1
 
-- [ ] Revisão do Opus (agente `cerebro`, ou `general-purpose` com `model: opus`): ler os 15 ADRs e o
+- [x] Revisão do Opus (agente `cerebro`, ou `general-purpose` com `model: opus`): ler os 15 ADRs e o
   README contra a spec e o `CLAUDE.md`. Pontos: status coerente com o registro; nenhum "fiscalizado"
   sem mecanismo (V7 vazio); alternativas reais e não de enfeite; invariantes citadas corretamente;
   consistência entre ADRs (0008 e 0011 sobre o processo longo e o `voice`). Aplicar os achados.
