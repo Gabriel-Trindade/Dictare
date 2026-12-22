@@ -1,0 +1,19 @@
+# Dependências e builds
+node_modules/
+dist/
+src-tauri/target/
+
+# Ferramentas de terceiros, reinstaláveis (npx impeccable install, openspec init)
+.claude/skills/impeccable/
+.claude/skills/openspec-*/
+.claude/commands/opsx/
+.claude/agents/impeccable-*.md
+
+# Pessoal de cada máquina
+.claude/settings.local.json
+.impeccable/config.local.json
+.env
+.env.*
+
+# Mockups, capturas e revisões da esteira (nunca versionados)
+.superpowers/

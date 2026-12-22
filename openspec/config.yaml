@@ -1,0 +1,65 @@
+schema: spec-driven
+
+# Contexto do projeto mostrado à IA ao criar artefatos do OpenSpec.
+# As regras do repositório moram no CLAUDE.md e no DESIGN.md: aponte, não copie.
+# Em rules: só valem as chaves proposal, design, specs e tasks (o CLI descarta as outras).
+context: |
+  Projeto: Professor de Idiomas (nome provisório), app de desktop open source (Tauri 2, núcleo em
+  Rust, interface React + TypeScript) que transforma a assinatura de IA que o usuário já paga
+  (Claude Code; Codex depois) num professor particular de idiomas.
+
+  Objetivo:
+    Um construtor de professores entrevista o aluno e monta um professor sob medida; o professor
+    gera lições adaptativas a partir do caderno do aluno (erros, vocabulário com repetição
+    espaçada, nível por pilar) nos quatro pilares (leitura, escrita, conversação, escuta). Tudo
+    local, custo de IA zero para o autor. O celular entra depois como controle remoto (PWA).
+
+  Regras:
+    CLAUDE.md (invariantes, stack, esteira de IA) e DESIGN.md (contrato visual). Heurísticas de
+    UX: docs/conventions/ux-heuristicas.md. Plataformas: docs/conventions/multiambiente.md.
+    Produto, fases e decisões: docs/superpowers/specs/2026-12-04-professor-de-idiomas-design.md.
+
+rules:
+  proposal:
+    - Write in English (repository language), as a senior product architect, pragmatic and focused on the student's learning.
+    - 'Teto: uma página (60 linhas). Se houver resumo do Descobrir (docs/superpowers/specs/<data>-<slug>-resumo.md), ele é a fonte: cite o caminho e não reconte a intenção nem a direção visual.'
+    - 'Seções: Problema, Solução, Fora de escopo, Impactos (uma linha por área que a change toca: fluxo do aluno, núcleo, motor de IA, caderno, interface, rede, desempenho, segurança; omita a que não toca), Riscos e Validação.'
+    - Diga a fase do design (F1, F1b, F1c, F2, F3, F4) a que a change pertence.
+    - 'Hard Invariants: só as invariantes do CLAUDE.md que a change tensiona, uma linha cada.'
+    - 'Para mudança de front, inclua "Impacto de UX (heurísticas)" com 2 a 4 heurísticas tensionadas (H1 a H10), cada uma com o risco concreto para o aluno. Se nenhuma é tensionada, diga e justifique.'
+    - Declare se a change cria superfície nova (tela, fluxo, modal ou preview que não existe) ou só ajusta uma existente; as duas seguem caminhos diferentes de desenho.
+    - Nunca proponha redesenho de tela existente sem decisão registrada do dono do produto.
+    - Prefira mudança incremental a reescrita; não introduza infraestrutura nova sem justificativa.
+    - 'Ao tocar o motor de IA: quantas chamadas a change acrescenta por lição (cota do usuário), o esquema da saída e o que acontece com saída inválida. Ao tocar o caderno: compatibilidade com cadernos já gravados (migração). Ao tocar rede: pareamento e autenticação.'
+
+  specs:
+    - "Use linguagem normativa: deve, não deve, pode."
+    - Escreva requisitos de UX observáveis (estado visível, saída disponível, texto exibido),
+      nunca "a tela deve ser intuitiva".
+    - Estruture requisitos como Requirement + Scenario sempre que possível.
+    - Cite paths relativos do workspace, como src-tauri/src/caderno/ ou src/features/licao/.
+    - Para exercícios, documente entrada, gabarito, correção (local ou pela IA), efeito no caderno e
+      o que acontece quando a IA falha.
+    - Diferencie comportamento atual, mudança proposta e compatibilidade com dado já gravado.
+    - Não duplique regras em vários documentos sem apontar a fonte de verdade.
+
+  design:
+    - 'Teto: 150 linhas. Comece por uma tabela de decisões (decisão, alternativa descartada, porquê). Com resumo do Descobrir, não o reconte: escreva só o que ele não cobre.'
+    - Explique a responsabilidade de domínio antes de propor arquivos ou código.
+    - Regra de negócio no núcleo Rust ou em função pura; a interface só orquestra e exibe, e fala com o núcleo pela camada adaptadora (invariante 5).
+    - 'Só o que muda: comandos do núcleo e seus tipos, esquema da saída do motor, formato do caderno e do arquivo de professor (com migração), estado da interface.'
+    - Falha, carregamento, vazio e nova tentativa com os textos em pt-BR (H1, H9), incluindo motor ausente, sem login, cota estourada e saída inválida; a saída de cada ação, seja cancelar, desfazer ou confirmar (H3, H5).
+    - Ligue cada heurística tensionada no proposal a uma decisão concreta de UI (componente, estado, copy ou affordance), sem repetir a heurística em abstrato.
+    - Valores visuais pelos tokens e pela semântica de cor do DESIGN.md. Divergência do DESIGN.md ou das telas vizinhas (H4) nomeia a regra quebrada e o motivo.
+    - Diagrama textual só quando ajuda a ver o fluxo.
+
+  tasks:
+    - 'Uma ou duas linhas por tarefa: o que fazer e onde. "Validação" só quando não é óbvia. Cada tarefa cabe em menos de 2h.'
+    - 'Cada grupo roda num contexto limpo: o que ele precisa ler está citado nele.'
+    - 'Grupo de UI termina com a tarefa "/impeccable polish <arquivos do grupo>". Polimento preserva (ritmo, alinhamento, estados faltantes, aderência ao DESIGN.md), nunca redesenha.'
+    - Grupo que mexe no caderno, na repetição espaçada, na correção de exercício, na validação da saída do motor, em credenciais ou em rede começa por "testes primeiro", os testes vitais que falham antes do código (invariante 15 do CLAUDE.md).
+    - Com resumo do Descobrir, as tarefas de UI citam o spike e as capturas (.superpowers/prototypes/<slug>/).
+    - Preserve comportamento primeiro e melhore a estrutura depois; não misture refactor de núcleo e de interface no mesmo passo sem necessidade.
+    - 'Quando couber: migração do formato do caderno ou do arquivo de professor (formato mudou).'
+    - 'Sem tarefa manual: validação no navegador das heurísticas, typecheck e build finais não viram tarefa; são da revisão depois do apply da /esteira (UX postflight, design review e checagem de pronto).'
+    - 'Quando o Descobrir deixou spike (aprovado.md), o último grupo de UI tem a tarefa de remover o spike.'

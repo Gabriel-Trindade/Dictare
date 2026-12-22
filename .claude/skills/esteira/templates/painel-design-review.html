@@ -1,0 +1,139 @@
+<meta charset="utf-8">
+<!--
+  Painel do design review, formato 1A (esteira, design-review.md passo 5).
+  Abre como arquivo solto (.superpowers/review/<change>/painel.html) e como tela do companion.
+  Preencha:
+    {{CHANGE}}   nome da change
+    {{ROTA}}     rota capturada e estado dos dados de demonstração
+    data-src     prefixo das imagens: "" no arquivo solto; "/files/" no companion
+  Capturas esperadas ao lado do painel: prototipo-<largura>-<tema>.png e construido-<largura>-<tema>.png.
+  Uma linha <li> por correção de fidelidade; um .dr-sug por sugestão (até 5) e um .dr-sug.dr-coringa.
+  Cada sugestão: data-choice="<comando>:<área>".
+-->
+<style>
+  .dr { font-family: Poppins, ui-sans-serif, system-ui, sans-serif; color: #171717; max-width: 1280px; margin: 0 auto; padding: 16px; }
+  .dr h2 { font-size: 18px; font-weight: 500; margin: 0 0 2px; }
+  .dr .dr-sub { font-size: 12px; color: #525252; margin: 0 0 14px; }
+  .dr .dr-cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .dr .dr-cols { grid-template-columns: 1fr; } }
+  .dr .dr-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .dr .dr-tab { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 8px; border: 1px solid #d4d4d4; color: #525252; background: #fff; cursor: pointer; }
+  .dr .dr-tab[aria-pressed="true"] { background: #310bce; color: #fff; border-color: #310bce; }
+  .dr .dr-tab:focus-visible, .dr .dr-sug:focus-visible, .dr .dr-run:focus-visible { outline: 2px solid #6689ee; outline-offset: 2px; }
+  .dr .dr-gap { width: 12px; }
+  .dr .dr-frame { background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 12px; overflow: auto; max-height: 78vh; min-height: 220px; display: flex; align-items: flex-start; justify-content: center; }
+  .dr .dr-frame img { display: block; max-width: 100%; height: auto; }
+  .dr .dr-frame img[hidden] { display: none; }
+  .dr .dr-vazio { font-size: 12px; color: #737373; padding: 48px 16px; text-align: center; }
+  .dr .dr-sec { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #737373; margin: 14px 0 6px; }
+  .dr .dr-sec:first-child { margin-top: 0; }
+  .dr .dr-fixes { list-style: none; margin: 0; padding: 0; }
+  .dr .dr-fixes li { font-size: 13px; color: #404040; padding: 4px 0; display: flex; gap: 8px; }
+  .dr .dr-fixes li span { color: #4a6ae0; }
+  .dr .dr-sugs { display: grid; gap: 8px; }
+  .dr .dr-sug { border: 1px solid #e5e5e5; border-radius: 10px; padding: 10px 12px; background: #fff; cursor: pointer; text-align: left; }
+  .dr .dr-sug.selected { border-color: #310bce; box-shadow: inset 0 0 0 1px #310bce; background: #f5f8ff; }
+  .dr .dr-sug.dr-coringa { border-style: dashed; border-color: #b4c9fa; }
+  .dr .dr-sug.dr-coringa.selected { border-style: solid; border-color: #310bce; }
+  .dr .dr-cmd { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px; background: #f5f8ff; color: #310bce; border: 1px solid #b4c9fa; margin-right: 6px; }
+  .dr .dr-area { font-size: 12px; color: #525252; }
+  .dr .dr-why { font-size: 13px; color: #404040; margin: 6px 0 0; }
+  .dr .dr-run { font: inherit; margin-top: 12px; font-size: 13px; padding: 8px 14px; border-radius: 8px; background: #310bce; color: #fff; border: 0; cursor: pointer; }
+  .dr .dr-lista { font-size: 12px; background: #fafafa; border: 1px solid #e5e5e5; border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; margin-top: 8px; }
+  .dr .dr-lista[hidden] { display: none; }
+</style>
+
+<div class="dr" data-src="">
+  <h2>Design review: {{CHANGE}}</h2>
+  <p class="dr-sub">{{ROTA}} · dados de demonstração. Marque o que a tela pede e clique em "Rodar os escolhidos", ou escreva no chat.</p>
+
+  <div class="dr-cols">
+    <section aria-label="Capturas">
+      <div class="dr-tabs" role="group" aria-label="Fonte, largura e tema">
+        <button type="button" class="dr-tab" data-chave="fonte" data-valor="prototipo">Protótipo</button>
+        <button type="button" class="dr-tab" data-chave="fonte" data-valor="construido">Construído</button>
+        <span class="dr-gap"></span>
+        <button type="button" class="dr-tab" data-chave="largura" data-valor="1366">1366</button>
+        <button type="button" class="dr-tab" data-chave="largura" data-valor="1920">1920</button>
+        <button type="button" class="dr-tab" data-chave="largura" data-valor="390">390</button>
+        <span class="dr-gap"></span>
+        <button type="button" class="dr-tab" data-chave="tema" data-valor="claro">Claro</button>
+        <button type="button" class="dr-tab" data-chave="tema" data-valor="escuro">Escuro</button>
+      </div>
+      <div class="dr-frame">
+        <img alt="" hidden>
+        <p class="dr-vazio" hidden>Sem captura para esta combinação.</p>
+      </div>
+    </section>
+
+    <aside aria-label="Achados">
+      <div class="dr-sec">Fidelidade · já corrigido</div>
+      <ul class="dr-fixes">
+        <li><span aria-hidden="true">✓</span> {{O que foi corrigido para bater com o protótipo}}</li>
+      </ul>
+
+      <div class="dr-sec">O que a tela pede · você escolhe</div>
+      <div class="options dr-sugs" data-multiselect>
+        <div class="option dr-sug" role="button" tabindex="0" data-choice="{{comando}}:{{area}}" onclick="typeof toggleSelect==='function'&&toggleSelect(this)">
+          <span class="dr-cmd">{{comando}}</span><span class="dr-area">{{área da tela}}</span>
+          <p class="dr-why">{{Uma linha de porquê.}}</p>
+        </div>
+        <div class="option dr-sug dr-coringa" role="button" tabindex="0" data-choice="coringa-{{carta}}:{{area}}" onclick="typeof toggleSelect==='function'&&toggleSelect(this)">
+          <span class="dr-cmd">coringa · {{carta}}</span><span class="dr-area">{{área da tela}}</span>
+          <p class="dr-why">{{Como a carta caberia aqui, pelo comoUsar dela.}}</p>
+        </div>
+      </div>
+
+      <button type="button" class="dr-run">Rodar os escolhidos</button>
+      <pre class="dr-lista" hidden></pre>
+    </aside>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Fora do companion, um toggleSelect local; dentro dele, o helper do companion assume.
+    if (typeof window.toggleSelect !== "function") {
+      window.toggleSelect = function (el) { el.classList.toggle("selected"); };
+    }
+    var raiz = document.querySelector(".dr");
+    if (!raiz) return;
+    var prefixo = raiz.getAttribute("data-src") || "";
+    var estado = { fonte: "construido", largura: "1366", tema: "claro" };
+    var img = raiz.querySelector(".dr-frame img");
+    var vazio = raiz.querySelector(".dr-vazio");
+    var abas = raiz.querySelectorAll(".dr-tab");
+
+    function mostrar() {
+      abas.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(estado[b.dataset.chave] === b.dataset.valor));
+      });
+      var nome = estado.fonte + "-" + estado.largura + "-" + estado.tema + ".png";
+      img.hidden = true;
+      vazio.hidden = true;
+      img.alt = (estado.fonte === "prototipo" ? "Protótipo" : "Construído") + " em " + estado.largura + ", tema " + estado.tema;
+      img.onload = function () { img.hidden = false; };
+      img.onerror = function () { vazio.hidden = false; };
+      img.src = prefixo + nome;
+    }
+
+    abas.forEach(function (b) {
+      b.addEventListener("click", function () { estado[b.dataset.chave] = b.dataset.valor; mostrar(); });
+    });
+    raiz.querySelectorAll(".dr-sug").forEach(function (s) {
+      s.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); s.click(); }
+      });
+    });
+    raiz.querySelector(".dr-run").addEventListener("click", function () {
+      var escolhidos = Array.prototype.map.call(raiz.querySelectorAll(".dr-sug.selected"), function (s) { return s.dataset.choice; });
+      var lista = raiz.querySelector(".dr-lista");
+      lista.hidden = false;
+      lista.textContent = escolhidos.length ? "Rodar: " + escolhidos.join(", ") : "Nenhuma sugestão marcada.";
+      if (window.brainstorm && typeof window.brainstorm.choice === "function") {
+        window.brainstorm.choice("rodar-escolhidos", { escolhidos: escolhidos });
+      }
+    });
+    mostrar();
+  })();
+</script>
